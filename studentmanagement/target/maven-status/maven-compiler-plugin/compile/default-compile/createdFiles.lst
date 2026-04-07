@@ -1,0 +1,14 @@
+com\studentmanagement\controller\TrainerController.class
+com\studentmanagement\StudentmanagementApplication.class
+com\studentmanagement\interceptor\AuthInterceptor.class
+com\studentmanagement\service\ContentService.class
+com\studentmanagement\model\User$Role.class
+com\studentmanagement\repository\ContentRepository.class
+com\studentmanagement\model\User.class
+com\studentmanagement\service\UserService.class
+com\studentmanagement\controller\AuthController.class
+com\studentmanagement\model\Content.class
+com\studentmanagement\repository\UserRepository.class
+com\studentmanagement\controller\StudentController.class
+com\studentmanagement\config\WebConfig.class
+com\studentmanagement\controller\AdminController.class

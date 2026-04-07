@@ -1,0 +1,13 @@
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\config\WebConfig.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\controller\AdminController.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\controller\AuthController.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\controller\StudentController.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\controller\TrainerController.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\interceptor\AuthInterceptor.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\model\Content.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\model\User.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\repository\ContentRepository.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\repository\UserRepository.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\service\ContentService.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\service\UserService.java
+D:\vcube-projects\Antigravity-projects\studentmanagement\src\main\java\com\studentmanagement\StudentmanagementApplication.java

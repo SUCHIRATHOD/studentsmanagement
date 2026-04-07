@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">Student Panel</div>
+            <ul class="nav-links">
+                <li><a th:href="@{/student/dashboard}" class="active">Study Material</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a th:href="@{/logout}" class="btn btn-outline" style="width:100%; border:none; text-align:left;">
+                    <span style="font-weight: 600; color:var(--text);">Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Course Content</h2>
+                    <p style="color:var(--text-muted);">Explore materials uploaded by all trainers</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card" th:each="content : ${contents}">
+                    <h3 th:text="${content.title}">Content Title</h3>
+                    <p th:text="${content.description}" style="white-space: pre-wrap; line-height: 1.5;">Content Description</p>
+                    <div class="content-meta">
+                        <span>By: <strong th:text="${content.trainer.name}">Trainer Name</strong></span>
+                        <span th:text="${#temporals.format(content.createdAt, 'dd MMM yyyy')}">Date</span>
+                    </div>
+                </div>
+                
+                <div th:if="${#lists.isEmpty(contents)}" style="width: 100%; grid-column: 1 / -1;">
+                    <div class="card" style="text-align: center; color: var(--text-muted);">
+                        <p>No content has been uploaded by the trainers yet.</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem;">Check back later!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

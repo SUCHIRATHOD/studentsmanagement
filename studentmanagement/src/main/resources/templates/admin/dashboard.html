@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">Admin Panel</div>
+            <ul class="nav-links">
+                <li><a th:href="@{/admin/dashboard}" class="active">DashboardOverview</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a th:href="@{/logout}" class="btn btn-outline" style="width:100%; border:none; text-align:left;">
+                    <span style="font-weight: 600; color:var(--text);">Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Platform Statistics</h2>
+                    <p style="color:var(--text-muted);">Overview of the Student Management System</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Total Students</div>
+                    <div class="stat-value" th:text="${totalStudents}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Trainers</div>
+                    <div class="stat-value" th:text="${totalTrainers}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Uploaded Content</div>
+                    <div class="stat-value" th:text="${totalContent}">0</div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Enrolled Students (Report)</h3>
+            <div class="card" style="padding:0; margin-bottom: 2rem;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student : ${students}">
+                            <td th:text="${student.id}"></td>
+                            <td th:text="${student.name}" style="font-weight: 500;"></td>
+                            <td th:text="${student.email}"></td>
+                            <td><span style="background:#E0E7FF;color:#4338CA;padding:4px 8px;border-radius:12px;font-size:0.75rem;">STUDENT</span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(students)}">
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">No students found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="section-title">Registered Trainers</h3>
+            <div class="card" style="padding:0;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="trainer : ${trainers}">
+                            <td th:text="${trainer.id}"></td>
+                            <td th:text="${trainer.name}" style="font-weight: 500;"></td>
+                            <td th:text="${trainer.email}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(trainers)}">
+                            <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 2rem;">No trainers found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

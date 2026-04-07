@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="landing-hero">
+        <div class="hero-content">
+            <h1>Elevate Your Learning</h1>
+            <p>A modern platform connecting trainers and students seamlessly. Manage content, track progress, and learn efficiently.</p>
+            <div class="hero-buttons">
+                <a th:href="@{/login}" class="btn btn-white">Login Now</a>
+                <a th:href="@{/register}" class="btn btn-transparent">Create Account</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

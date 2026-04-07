@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --background: #F3F4F6;
+    --surface: #FFFFFF;
+    --text: #111827;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --danger: #EF4444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--background); color: var(--text); line-height: 1.6; }
+
+.auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-card { background: var(--surface); padding: 2.5rem; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); width: 100%; max-width: 400px; }
+.auth-header { text-align: center; margin-bottom: 2rem; }
+.auth-header h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text); }
+.form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 0.5rem; transition: all 0.2s; }
+.form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+.btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; text-align: center; cursor: pointer; transition: all 0.2s; border: none; width: 100%; text-decoration: none; }
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-outline { background-color: transparent; border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background-color: var(--primary); color: white; }
+
+.btn-header { width: auto; margin-left: 10px; }
+.error-msg { color: var(--danger); background-color: #FEE2E2; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 1.5rem; text-align: center; font-size: 0.875rem; }
+.auth-links { margin-top: 1.5rem; text-align: center; font-size: 0.875rem; }
+.auth-links a { color: var(--primary); text-decoration: none; }
+
+/* Dashboard Styles */
+.dashboard-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; background: var(--surface); border-right: 1px solid var(--border); padding: 2rem 1.5rem; display: flex; flex-direction: column; }
+.sidebar-header { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 2rem; }
+.nav-links { list-style: none; flex: 1; }
+.nav-links li { margin-bottom: 0.5rem; }
+.nav-links a { display: block; padding: 0.75rem 1rem; border-radius: 0.5rem; color: var(--text-muted); text-decoration: none; transition: all 0.2s; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { background: var(--primary); color: white; }
+.sidebar-footer { padding-top: 1rem; border-top: 1px solid var(--border); }
+.main-content { flex: 1; padding: 2rem 3rem; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.page-title h2 { font-size: 1.8rem; }
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background: var(--surface); padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+.stat-title { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+.stat-value { font-size: 2rem; font-weight: 700; color: var(--text); }
+.data-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+.data-table th, .data-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+.data-table th { background: #F9FAFB; font-weight: 600; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.data-table tr:last-child td { border-bottom: none; }
+.section-title { margin-bottom: 1rem; font-size: 1.25rem; margin-top: 2rem;}
+.card { background: var(--surface); border-radius: 1rem; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+.content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.content-card { background: var(--surface); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid var(--border); transition: transform 0.2s; }
+.content-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.content-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.content-card p { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+.content-meta { font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 0.75rem; display: flex; justify-content: space-between; }
+.nav-btn { background-color: #F3F4F6; color: var(--text); border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+.nav-btn:hover { background-color: #E5E7EB; }
+.landing-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%); color: white; padding: 2rem; }
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; }
+.hero-content p { font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9; }
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; }
+.btn-white { background: white; color: var(--primary); }
+.btn-white:hover { background: #F9FAFB; }
+.btn-transparent { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+.btn-transparent:hover { background: rgba(255,255,255,0.2); }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Content</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">Trainer Panel</div>
+            <ul class="nav-links">
+                <li><a th:href="@{/trainer/dashboard}">Dashboard</a></li>
+                <li><a th:href="@{/trainer/content/new}" class="active">Add Content</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a th:href="@{/logout}" class="btn btn-outline" style="width:100%; border:none; text-align:left;">
+                    <span style="font-weight: 600; color:var(--text);">Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <a th:href="@{/trainer/dashboard}" class="nav-btn" style="margin-bottom:1rem;">← Back to Dashboard</a>
+                    <div class="page-title">
+                        <h2>Upload Material</h2>
+                        <p style="color:var(--text-muted);">Share your knowledge with students</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="max-width: 800px;">
+                <form th:action="@{/trainer/content/add}" th:object="${content}" method="post">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" th:field="*{title}" class="form-control" placeholder="E.g., Introduction to Spring Boot" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description / Payload</label>
+                        <textarea id="description" th:field="*{description}" class="form-control" rows="8" placeholder="Enter notes, links, or detailed content here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Publish Content</button>
+                    <a th:href="@{/trainer/dashboard}" class="btn btn-outline" style="text-align:center; display:inline-block; margin-top:1rem; margin-left: 1rem; width: auto;">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
